@@ -1,0 +1,16 @@
+gradio>=4.0.0
+numpy
+pandas
+matplotlib
+plotly
+openai
+requests
+jinja2
+pydantic
+torch
+transformers
+unsloth
+accelerate
+trl
+peft
+huggingface_hub

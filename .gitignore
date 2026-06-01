@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+runtime/
+generated/*.obj
+generated/*.json
+models/**/*.bin
+models/**/*.safetensors
+models/**/*.gguf
+dist/
+build/
+*.spec
+.pytest_cache/
+.ruff_cache/
+*.log

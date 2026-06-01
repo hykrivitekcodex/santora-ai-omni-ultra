@@ -1,0 +1,2 @@
+- [NVIDIA AI setup](nvidia-ai-setup.md) — NVIDIA's OpenAI-compatible API requires patching all 3 client files in the ai-integrations template to use NVIDIA_API_KEY + fixed base URL.
+- [Clerk Auth Setup](clerk-auth-setup.md) — Tailwind v4 + Clerk requires specific layer order and vite.config optimize:false to prevent CSS conflicts.

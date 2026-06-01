@@ -1,0 +1,59 @@
+services:
+  santora-streamlit:
+    build: .
+    ports:
+      - "7860:7860"
+    environment:
+      SANTORA_HOST: 0.0.0.0
+      SANTORA_PORT: 7860
+      SANTORA_PROVIDER: openai-compatible
+      SANTORA_MODEL: /models/santora-omni-7.8.9-merged
+      OPENAI_BASE_URL: http://vllm:8000/v1
+      OPENAI_API_KEY: EMPTY
+      SANTORA_ENABLE_CODE_EXECUTION: "false"
+    volumes:
+      - ./runtime:/app/runtime
+      - ./generated:/app/generated
+    depends_on:
+      - vllm
+
+  santora-api:
+    build: .
+    command: uvicorn api:app --host 0.0.0.0 --port 8080
+    ports:
+      - "8080:8080"
+    environment:
+      SANTORA_PROVIDER: openai-compatible
+      SANTORA_MODEL: /models/santora-omni-7.8.9-merged
+      OPENAI_BASE_URL: http://vllm:8000/v1
+      OPENAI_API_KEY: EMPTY
+      SANTORA_ENABLE_CODE_EXECUTION: "false"
+    volumes:
+      - ./runtime:/app/runtime
+      - ./generated:/app/generated
+    depends_on:
+      - vllm
+
+  vllm:
+    image: vllm/vllm-openai:latest
+    ipc: host
+    ports:
+      - "8000:8000"
+    command:
+      - --model
+      - /models/santora-omni-7.8.9-merged
+      - --served-model-name
+      - santora-omni-7.8.9
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+    volumes:
+      - ./models:/models
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

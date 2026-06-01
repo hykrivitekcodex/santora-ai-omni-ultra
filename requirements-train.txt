@@ -1,0 +1,12 @@
+unsloth
+datasets>=2.21
+trl>=0.12
+peft>=0.12
+accelerate>=0.33
+bitsandbytes>=0.43
+transformers>=4.44
+sentencepiece>=0.2
+protobuf>=5
+huggingface_hub[hf_transfer]>=0.24
+trackio>=0.2
+torch
